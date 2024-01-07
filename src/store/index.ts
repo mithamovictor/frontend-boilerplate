@@ -16,7 +16,7 @@ import auth from './reducers/auth.ts';
 import { Persistor } from 'redux-persist/es/types';
 
 const EXPIRY: number = 24 * 60 * 60;
-const rootReducer: Reducer = combineReducers({auth});
+const rootReducer: Reducer = combineReducers({ auth });
 const persistConfig = {
   key: 'root',
   storage,

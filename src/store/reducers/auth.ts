@@ -1,22 +1,32 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction, Slice } from '@reduxjs/toolkit';
 
 interface AuthInterface {
-  accessToken: string;
+  access_token: string;
+  refresh_token: string;
+  user: object;
 }
 
 const initialState: AuthInterface = {
-  accessToken: ''
-}
+  access_token: '',
+  refresh_token: '',
+  user: {},
+};
 
-const authSlice= createSlice({
+const authSlice: Slice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    setAccessToken(state, action: PayloadAction<string>) {
-      state.accessToken = action.payload;
-    }
-  }
-})
+    setAccessToken(state: any, action: PayloadAction<any>): void {
+      state.access_token = action.payload;
+    },
+    setRefreshToken(state: any, action: PayloadAction<any>): void {
+      state.refresh_token = action.payload;
+    },
+    setUser(state: any, action: PayloadAction<any>): void {
+      state.user = action.payload;
+    },
+  },
+});
 
-export const { setAccessToken } = authSlice.actions;
+export const { setAccessToken, setRefreshToken, setUser } = authSlice.actions;
 export default authSlice.reducer;
