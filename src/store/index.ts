@@ -1,4 +1,4 @@
-import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { combineReducers, configureStore, Reducer } from '@reduxjs/toolkit';
 import {
   FLUSH,
   REHYDRATE,
@@ -12,9 +12,11 @@ import {
 import { useDispatch, TypedUseSelectorHook, useSelector } from 'react-redux';
 import storage from 'redux-persist/lib/storage';
 import expireReducer from 'redux-persist-expire';
+import auth from './reducers/auth.ts';
+import { Persistor } from 'redux-persist/es/types';
 
 const EXPIRY: number = 24 * 60 * 60;
-const rootReducer = combineReducers({});
+const rootReducer: Reducer = combineReducers({auth});
 const persistConfig = {
   key: 'root',
   storage,
@@ -26,10 +28,10 @@ const persistConfig = {
       autoExpire: true,
     }),
   ],
-  whitelist: [],
+  whitelist: ['auth'],
 };
 
-const persistedReducer = persistReducer(persistConfig, rootReducer);
+const persistedReducer: Reducer = persistReducer(persistConfig, rootReducer);
 
 const store = configureStore({
   reducer: persistedReducer,
@@ -41,10 +43,10 @@ const store = configureStore({
     }),
 });
 
-export const persistor = persistStore(store);
+export const persistor: Persistor = persistStore(store);
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
+// @ts-ignore
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 
